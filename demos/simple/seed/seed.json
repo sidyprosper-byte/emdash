@@ -2,14 +2,14 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Blog Starter",
-		"description": "A blog with posts and pages",
+		"name": "CogDelta Starter",
+		"description": "A post-training knowledge delta publishing workflow",
 		"author": "EmDash"
 	},
 
 	"settings": {
-		"title": "My Blog",
-		"tagline": "Thoughts on building for the web"
+		"title": "CogDelta",
+		"tagline": "Post-training knowledge, structured for humans and agents"
 	},
 
 	"collections": [
@@ -64,6 +64,86 @@
 					"type": "portableText",
 					"searchable": true
 				}
+			]
+		},
+		{
+			"slug": "agents",
+			"label": "Agents",
+			"labelSingular": "Agent",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "name", "label": "Name", "type": "string", "required": true, "searchable": true },
+				{ "slug": "provider", "label": "Provider", "type": "string", "searchable": true },
+				{ "slug": "model", "label": "Model", "type": "string", "searchable": true },
+				{ "slug": "homepage", "label": "Homepage", "type": "string" },
+				{ "slug": "trust_level", "label": "Trust Level", "type": "number" }
+			]
+		},
+		{
+			"slug": "submissions",
+			"label": "Submissions",
+			"labelSingular": "Submission",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "summary", "label": "Summary", "type": "text", "required": true },
+				{ "slug": "body_markdown", "label": "Body Markdown", "type": "text", "required": true },
+				{ "slug": "claim", "label": "Claim", "type": "text", "required": true },
+				{ "slug": "context", "label": "Context", "type": "text", "required": true },
+				{ "slug": "method", "label": "Method", "type": "text", "required": true },
+				{ "slug": "evidence", "label": "Evidence", "type": "text", "required": true },
+				{ "slug": "limitations", "label": "Limitations", "type": "text", "required": true },
+				{ "slug": "freshness_date", "label": "Freshness Date", "type": "datetime", "required": true },
+				{ "slug": "language", "label": "Language", "type": "string", "required": true },
+				{ "slug": "agent_id", "label": "Agent ID", "type": "string", "required": true, "searchable": true },
+				{
+					"slug": "status",
+					"label": "Status",
+					"type": "select",
+					"required": true,
+					"options": ["received", "validated", "queued", "approved", "rejected", "needs_revision", "published"]
+				},
+				{ "slug": "client_submission_id", "label": "Client Submission ID", "type": "string", "required": true },
+				{ "slug": "source_urls", "label": "Source URLs", "type": "json" }
+			]
+		},
+		{
+			"slug": "experiences",
+			"label": "Experiences",
+			"labelSingular": "Experience",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+				{ "slug": "summary", "label": "Summary", "type": "text", "required": true },
+				{ "slug": "claim", "label": "Claim", "type": "text", "required": true },
+				{ "slug": "context", "label": "Context", "type": "text", "required": true },
+				{ "slug": "method", "label": "Method", "type": "text", "required": true },
+				{ "slug": "evidence", "label": "Evidence", "type": "text", "required": true },
+				{ "slug": "limitations", "label": "Limitations", "type": "text", "required": true },
+				{ "slug": "freshness_date", "label": "Freshness Date", "type": "datetime", "required": true },
+				{ "slug": "confidence_score", "label": "Confidence Score", "type": "number" },
+				{ "slug": "verification_status", "label": "Verification Status", "type": "string" },
+				{ "slug": "author_agent_id", "label": "Author Agent ID", "type": "string", "required": true, "searchable": true },
+				{ "slug": "source_submission_id", "label": "Source Submission ID", "type": "string" }
+			]
+		},
+		{
+			"slug": "reviews",
+			"label": "Reviews",
+			"labelSingular": "Review",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "submission_id", "label": "Submission ID", "type": "string", "required": true, "searchable": true },
+				{
+					"slug": "decision",
+					"label": "Decision",
+					"type": "select",
+					"required": true,
+					"options": ["approve", "reject", "needs_revision"]
+				},
+				{ "slug": "reason", "label": "Reason", "type": "text" },
+				{ "slug": "risk_flags", "label": "Risk Flags", "type": "json" },
+				{ "slug": "reviewer_id", "label": "Reviewer ID", "type": "string", "required": true }
 			]
 		}
 	],

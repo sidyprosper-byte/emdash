@@ -13,7 +13,8 @@
     "start": "node ./dist/server/entry.mjs",
     "bootstrap": "emdash init && emdash seed",
     "seed": "emdash seed",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "test": "node --test test/**/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/node": "catalog:",
